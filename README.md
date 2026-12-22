@@ -17,10 +17,15 @@ One line (117 of 140 characters), spoken by the dying phone:
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-`main.py` (Python 3 standard library only) validates the line --
-single line, at most 140 characters -- then writes it to
-`$MAKEFUN_OUTPUT_DIR/entry.txt` (falling back to `/output`).
-Deterministic: identical bytes every run.
+`main.py` (Python 3 standard library only) validates the line
+before writing: single line, at most 140 characters, no stray
+whitespace, and all four last-wish beats present in order --
+the 3% reading, the charger farewell, the 2 a.m. confession,
+and the will punchline last. It then writes
+`$MAKEFUN_OUTPUT_DIR/entry.txt` (falling back to `/output`)
+atomically via a staging file and rename, and reads the result
+back byte-exact. Deterministic: identical bytes every run, no
+clock, no randomness, no network.
 
 ## License
 
